@@ -85,8 +85,35 @@ export function Column({
         </span>
       </header>
 
+      <div
+        ref={setNodeRef}
+        className={`flex min-h-24 flex-1 flex-col gap-3 rounded-2xl border border-dashed p-2 transition ${
+          isOver
+            ? 'scale-[1.012] border-[#209dd7] bg-[#eef8ff] shadow-[inset_0_0_0_1px_rgb(32_157_215_/_0.35)]'
+            : isDragging
+              ? 'border-[#aac8ea] bg-[#f4f9ff]'
+              : 'border-[#e0e6f6] bg-[#f8faff]'
+        }`}
+      >
+        {isOver ? (
+          <div className="drop-hint mb-1 rounded-xl border border-[#b4dcf3] bg-[#e6f6ff] px-2 py-1 text-center font-mono text-[10px] uppercase tracking-[0.15em] text-[#209dd7]">
+            Drop Here
+          </div>
+        ) : null}
+        <SortableContext items={cardIds} strategy={verticalListSortingStrategy}>
+          {cards.map((card) => (
+            <KanbanCard
+              key={card.id}
+              card={card}
+              columnId={column.id}
+              onDelete={onDeleteCard}
+            />
+          ))}
+        </SortableContext>
+      </div>
+
       <form
-        className="mb-4 rounded-2xl border border-[#e3e8f5] bg-white p-3"
+        className="mt-4 rounded-2xl border border-[#e3e8f5] bg-white p-3"
         onSubmit={(event) => {
           event.preventDefault();
           onAddCard(newTitle, newDetails);
@@ -116,33 +143,6 @@ export function Column({
           Add Card
         </button>
       </form>
-
-      <div
-        ref={setNodeRef}
-        className={`flex min-h-24 flex-1 flex-col gap-3 rounded-2xl border border-dashed p-2 transition ${
-          isOver
-            ? 'scale-[1.012] border-[#209dd7] bg-[#eef8ff] shadow-[inset_0_0_0_1px_rgb(32_157_215_/_0.35)]'
-            : isDragging
-              ? 'border-[#aac8ea] bg-[#f4f9ff]'
-              : 'border-[#e0e6f6] bg-[#f8faff]'
-        }`}
-      >
-        {isOver ? (
-          <div className="drop-hint mb-1 rounded-xl border border-[#b4dcf3] bg-[#e6f6ff] px-2 py-1 text-center font-mono text-[10px] uppercase tracking-[0.15em] text-[#209dd7]">
-            Drop Here
-          </div>
-        ) : null}
-        <SortableContext items={cardIds} strategy={verticalListSortingStrategy}>
-          {cards.map((card) => (
-            <KanbanCard
-              key={card.id}
-              card={card}
-              columnId={column.id}
-              onDelete={onDeleteCard}
-            />
-          ))}
-        </SortableContext>
-      </div>
     </section>
   );
 }
